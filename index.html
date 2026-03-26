@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>MarketPro — Jual Beli Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --bg: #080c14;
+  --bg2: #0d1320;
+  --bg3: #111927;
+  --card: rgba(255,255,255,0.04);
+  --card-hover: rgba(255,255,255,0.07);
+  --border: rgba(255,255,255,0.08);
+  --border-glow: rgba(99,179,237,0.3);
+  --accent: #4f9cf9;
+  --accent2: #a78bfa;
+  --accent3: #34d399;
+  --danger: #f87171;
+  --warn: #fbbf24;
+  --text: #e8edf5;
+  --text2: #8899b4;
+  --text3: #4a5a72;
+  --glass: rgba(13,19,32,0.85);
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Syne', sans-serif;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --shadow-glow: 0 0 24px rgba(79,156,249,0.18);
+  --nav-h: 64px;
+  --bottom-h: 68px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 2px; }
+
+/* ===== NOISE TEXTURE ===== */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0;
+}
+
+/* ===== VIEWS ===== */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ===== AUTH SCREEN ===== */
+#auth-screen {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 24px;
+  background: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(79,156,249,0.15) 0%, transparent 70%);
+}
+
+.auth-logo {
+  font-family: var(--font-display);
+  font-size: 42px; font-weight: 800;
+  background: linear-gradient(135deg, #4f9cf9, #a78bfa);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+
+.auth-tagline {
+  color: var(--text2); font-size: 14px; letter-spacing: 0.5px;
+  margin-bottom: 48px; text-align: center;
+}
+
+.auth-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 40px 36px;
+  width: 100%; max-width: 400px;
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow);
+}
+
+.auth-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.auth-sub { color: var(--text2); font-size: 13px; margin-bottom: 32px; line-height: 1.5; }
+
+.btn-google {
+  width: 100%; padding: 14px;
+  background: linear-gradient(135deg, rgba(79,156,249,0.12), rgba(167,139,250,0.12));
+  border: 1px solid rgba(79,156,249,0.3);
+  border-radius: var(--radius-sm);
+  color: var(--text); font-family: var(--font); font-size: 15px; font-weight: 600;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px;
+  transition: all 0.25s; letter-spacing: 0.3px;
+}
+
+.btn-google:hover {
+  background: linear-gradient(135deg, rgba(79,156,249,0.2), rgba(167,139,250,0.2));
+  border-color: rgba(79,156,249,0.5);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+.google-icon { width: 20px; height: 20px; }
+
+/* ===== NAVBAR ===== */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--glass); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; z-index: 100;
+}
+
+.nav-logo {
+  font-family: var(--font-display); font-size: 22px; font-weight: 800;
+  background: linear-gradient(135deg, #4f9cf9, #a78bfa);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.nav-right { display: flex; align-items: center; gap: 10px; }
+
+.nav-online {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; color: var(--text2);
+}
+
+.online-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent3);
+  box-shadow: 0 0 6px var(--accent3);
+  animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.nav-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  object-fit: cover; border: 2px solid rgba(79,156,249,0.4);
+  cursor: pointer;
+}
+
+/* ===== BOTTOM NAV ===== */
+#bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: var(--bottom-h);
+  background: var(--glass); backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  display: flex; z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bnav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; cursor: pointer; transition: all 0.2s; padding-top: 8px;
+  color: var(--text3); font-size: 10px; font-weight: 600; letter-spacing: 0.5px;
+}
+
+.bnav-item.active { color: var(--accent); }
+.bnav-item svg { transition: transform 0.2s; }
+.bnav-item.active svg { transform: scale(1.1); }
+
+.bnav-upload {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(79,156,249,0.4);
+  margin-top: -18px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.bnav-upload:hover { transform: scale(1.05); box-shadow: 0 6px 24px rgba(79,156,249,0.5); }
+
+/* ===== MAIN CONTENT ===== */
+#main-app {
+  padding-top: calc(var(--nav-h) + 8px);
+  padding-bottom: calc(var(--bottom-h) + 16px);
+  min-height: 100vh;
+}
+
+/* ===== HOME VIEW ===== */
+.home-hero {
+  padding: 16px 16px 8px;
+  background: linear-gradient(180deg, rgba(79,156,249,0.06) 0%, transparent 100%);
+}
+
+.search-bar {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 12px; padding: 10px 14px;
+  margin-bottom: 16px; transition: border-color 0.2s;
+}
+
+.search-bar:focus-within { border-color: rgba(79,156,249,0.4); }
+
+.search-bar svg { color: var(--text3); flex-shrink: 0; }
+
+.search-bar input {
+  flex: 1; background: none; border: none; outline: none;
+  color: var(--text); font-family: var(--font); font-size: 14px;
+}
+
+.search-bar input::placeholder { color: var(--text3); }
+
+/* Filter tabs */
+.filter-tabs {
+  display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px;
+  margin-bottom: 16px;
+  scrollbar-width: none;
+}
+.filter-tabs::-webkit-scrollbar { display: none; }
+
+.filter-tab {
+  flex-shrink: 0; padding: 6px 14px; border-radius: 20px;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text2); transition: all 0.2s; white-space: nowrap;
+}
+
+.filter-tab.active {
+  background: rgba(79,156,249,0.15); border-color: rgba(79,156,249,0.4);
+  color: var(--accent);
+}
+
+/* Section headers */
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px;
+}
+
+.section-title .icon { font-size: 18px; }
+
+.section-see-all { font-size: 12px; color: var(--accent); cursor: pointer; }
+
+/* Online Users Strip */
+.online-strip {
+  padding: 0 16px; margin-bottom: 20px;
+  overflow-x: auto; display: flex; gap: 12px;
+  scrollbar-width: none;
+}
+.online-strip::-webkit-scrollbar { display: none; }
+
+.online-user-chip {
+  flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  cursor: pointer;
+}
+
+.online-user-chip img {
+  width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+  border: 2px solid var(--accent3);
+  box-shadow: 0 0 10px rgba(52,211,153,0.3);
+}
+
+.online-user-chip span { font-size: 10px; color: var(--text2); max-width: 44px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 0 12px;
+}
+
+/* Product Card */
+.product-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow), var(--shadow-glow);
+  border-color: rgba(79,156,249,0.2);
+}
+
+.product-card:active { transform: scale(0.98); }
+
+/* Image Slider in Card */
+.card-slider {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--bg3);
+}
+
+.card-slider-inner {
+  display: flex; height: 100%;
+  transition: transform 0.3s ease;
+}
+
+.card-slide {
+  min-width: 100%; height: 100%;
+  object-fit: cover; flex-shrink: 0;
+}
+
+.card-slider-dots {
+  position: absolute; bottom: 6px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 4px;
+}
+
+.slider-dot {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: rgba(255,255,255,0.4); transition: all 0.2s;
+}
+
+.slider-dot.active { background: #fff; width: 12px; border-radius: 2px; }
+
+.card-slider-arrows {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 6px; opacity: 0; transition: opacity 0.2s;
+}
+
+.product-card:hover .card-slider-arrows { opacity: 1; }
+
+.slider-arrow {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: #fff;
+  font-size: 12px; transition: background 0.2s;
+  z-index: 2;
+}
+
+.slider-arrow:hover { background: rgba(79,156,249,0.6); }
+
+/* Badges */
+.card-badges {
+  position: absolute; top: 8px; left: 8px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+
+.badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 3px 7px; border-radius: 20px; font-size: 9px; font-weight: 700;
+  letter-spacing: 0.3px; backdrop-filter: blur(8px);
+}
+
+.badge-hot {
+  background: rgba(248,113,113,0.85); color: #fff;
+}
+
+.badge-new {
+  background: rgba(52,211,153,0.85); color: #fff;
+}
+
+.badge-top {
+  background: rgba(251,191,36,0.9); color: #000;
+}
+
+/* Card Body */
+.card-body { padding: 10px; }
+
+.card-name {
+  font-size: 12px; font-weight: 600; color: var(--text);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; margin-bottom: 6px; line-height: 1.4;
+}
+
+.card-price {
+  font-size: 15px; font-weight: 800; color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.card-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 10px; color: var(--text3);
+}
+
+.card-views { display: flex; align-items: center; gap: 3px; }
+
+.card-seller { 
+  display: flex; align-items: center; gap: 4px;
+  max-width: 60%; overflow: hidden;
+}
+
+.card-seller img { width: 14px; height: 14px; border-radius: 50%; object-fit: cover; }
+.card-seller span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.card-actions {
+  display: flex; gap: 6px; padding: 0 10px 10px;
+}
+
+.btn-buy {
+  flex: 1; padding: 8px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none; color: #fff; font-family: var(--font); font-size: 11px; font-weight: 700;
+  cursor: pointer; transition: opacity 0.2s, transform 0.1s;
+  letter-spacing: 0.3px;
+}
+
+.btn-buy:hover { opacity: 0.9; }
+.btn-buy:active { transform: scale(0.97); }
+
+.btn-detail {
+  padding: 8px 10px; border-radius: 8px;
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text2); font-family: var(--font); font-size: 11px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+
+.btn-detail:hover { background: var(--card-hover); color: var(--text); }
+
+/* ===== RANKING ===== */
+.ranking-list {
+  padding: 0 12px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px;
+}
+
+.rank-item {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px; display: flex; align-items: center; gap: 12px;
+  transition: border-color 0.2s;
+}
+
+.rank-item:hover { border-color: rgba(79,156,249,0.2); }
+
+.rank-num {
+  font-family: var(--font-display); font-size: 18px; font-weight: 800;
+  min-width: 28px; text-align: center;
+  color: var(--text3);
+}
+
+.rank-num.gold { color: #fbbf24; text-shadow: 0 0 10px rgba(251,191,36,0.4); }
+.rank-num.silver { color: #9ca3af; }
+.rank-num.bronze { color: #d97706; }
+
+.rank-avatar {
+  width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+  border: 2px solid var(--border);
+}
+
+.rank-info { flex: 1; }
+.rank-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.rank-stat { font-size: 11px; color: var(--text2); }
+.rank-badge { margin-left: auto; }
+
+/* ===== UPLOAD VIEW ===== */
+#view-upload { padding: 0 16px 16px; }
+
+.upload-title {
+  font-family: var(--font-display); font-size: 22px; font-weight: 800;
+  margin-bottom: 4px; padding-top: 8px;
+}
+
+.upload-sub { font-size: 13px; color: var(--text2); margin-bottom: 20px; }
+
+.upload-limit-bar {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 14px;
+  margin-bottom: 20px; font-size: 12px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.limit-label { color: var(--text2); }
+.limit-count { font-weight: 700; }
+.limit-count.full { color: var(--danger); }
+
+.form-group { margin-bottom: 16px; }
+
+.form-label {
+  display: block; font-size: 12px; font-weight: 600;
+  color: var(--text2); margin-bottom: 6px; letter-spacing: 0.3px;
+}
+
+.form-input {
+  width: 100%; padding: 12px 14px;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); outline: none;
+  color: var(--text); font-family: var(--font); font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus { border-color: rgba(79,156,249,0.5); }
+.form-input::placeholder { color: var(--text3); }
+
+textarea.form-input { resize: vertical; min-height: 100px; }
+
+/* Photo Upload Area */
+.photo-upload-area {
+  border: 2px dashed var(--border); border-radius: var(--radius);
+  padding: 24px 16px; text-align: center;
+  cursor: pointer; transition: all 0.2s; position: relative;
+  background: var(--bg3);
+}
+
+.photo-upload-area:hover, .photo-upload-area.drag-over {
+  border-color: rgba(79,156,249,0.5);
+  background: rgba(79,156,249,0.05);
+}
+
+.photo-upload-area input[type=file] {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+}
+
+.upload-icon { font-size: 32px; margin-bottom: 8px; }
+.upload-hint { font-size: 13px; color: var(--text2); margin-bottom: 4px; }
+.upload-hint strong { color: var(--accent); }
+.upload-hint2 { font-size: 11px; color: var(--text3); }
+
+.photo-preview-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 8px; margin-top: 12px;
+}
+
+.photo-thumb {
+  aspect-ratio: 1; border-radius: 8px; overflow: hidden;
+  position: relative; background: var(--bg3);
+  border: 1px solid var(--border);
+}
+
+.photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.photo-thumb-remove {
+  position: absolute; top: 3px; right: 3px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: rgba(0,0,0,0.7); border: none;
+  color: #fff; font-size: 10px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+}
+
+.photo-thumb-remove:hover { background: var(--danger); }
+
+.upload-progress {
+  display: none; margin-top: 12px;
+}
+
+.progress-bar {
+  height: 4px; background: var(--bg3); border-radius: 2px; overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px; transition: width 0.3s; width: 0%;
+}
+
+.progress-text { font-size: 11px; color: var(--text2); margin-top: 6px; }
+
+.btn-submit {
+  width: 100%; padding: 15px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none; border-radius: var(--radius-sm);
+  color: #fff; font-family: var(--font); font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s; letter-spacing: 0.5px;
+  margin-top: 8px;
+}
+
+.btn-submit:hover { opacity: 0.9; box-shadow: 0 8px 24px rgba(79,156,249,0.3); }
+.btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ===== PROFILE VIEW ===== */
+#view-profile { padding: 0 16px 16px; }
+
+.profile-header {
+  background: linear-gradient(135deg, rgba(79,156,249,0.1), rgba(167,139,250,0.1));
+  border: 1px solid var(--border); border-radius: 20px;
+  padding: 24px; text-align: center; margin-bottom: 16px;
+  margin-top: 8px; position: relative; overflow: hidden;
+}
+
+.profile-header::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(79,156,249,0.15), transparent);
+}
+
+.profile-avatar {
+  width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+  border: 3px solid rgba(79,156,249,0.5); margin: 0 auto 12px;
+  box-shadow: 0 0 20px rgba(79,156,249,0.3);
+}
+
+.profile-name { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+.profile-email { font-size: 12px; color: var(--text2); margin-bottom: 12px; }
+
+.profile-badges { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+
+.profile-stats-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+
+.profile-stat {
+  background: rgba(255,255,255,0.05); border-radius: 10px; padding: 10px;
+  text-align: center;
+}
+
+.profile-stat-value { font-size: 20px; font-weight: 800; color: var(--accent); }
+.profile-stat-label { font-size: 10px; color: var(--text2); margin-top: 2px; }
+
+.btn-logout {
+  width: 100%; padding: 13px;
+  background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.3);
+  border-radius: var(--radius-sm); color: var(--danger);
+  font-family: var(--font); font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; margin-top: 16px; letter-spacing: 0.3px;
+}
+
+.btn-logout:hover { background: rgba(248,113,113,0.18); }
+
+.profile-products-title {
+  font-size: 15px; font-weight: 700; margin: 20px 0 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* ===== DETAIL MODAL ===== */
+#detail-modal {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);
+  overflow-y: auto;
+}
+
+#detail-modal.show { display: block; }
+
+.modal-content {
+  background: var(--bg2); min-height: 100vh;
+  max-width: 600px; margin: 0 auto;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-back {
+  position: sticky; top: 0; left: 0; right: 0;
+  padding: 12px 16px;
+  background: var(--glass); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer; z-index: 10;
+}
+
+.modal-back-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--card); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text); font-size: 16px;
+}
+
+.modal-back-title { font-size: 15px; font-weight: 700; }
+
+/* Full screen slider */
+.detail-slider {
+  position: relative; aspect-ratio: 1;
+  background: var(--bg3); overflow: hidden;
+}
+
+.detail-slider-inner {
+  display: flex; height: 100%;
+  transition: transform 0.3s ease;
+}
+
+.detail-slide {
+  min-width: 100%; height: 100%; object-fit: contain; flex-shrink: 0;
+}
+
+.detail-slider-counter {
+  position: absolute; top: 12px; right: 12px;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+  padding: 4px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 600; color: #fff;
+}
+
+.detail-slider-nav {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
+}
+
+.detail-nav-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: #fff; font-size: 16px;
+  transition: background 0.2s;
+}
+
+.detail-nav-btn:hover { background: rgba(79,156,249,0.6); }
+
+.detail-thumb-strip {
+  display: flex; gap: 6px; padding: 10px 16px; overflow-x: auto;
+  scrollbar-width: none; background: var(--bg3);
+}
+.detail-thumb-strip::-webkit-scrollbar { display: none; }
+
+.detail-thumb {
+  width: 52px; height: 52px; border-radius: 8px; flex-shrink: 0;
+  object-fit: cover; border: 2px solid transparent; cursor: pointer;
+  transition: border-color 0.2s; opacity: 0.6;
+}
+.detail-thumb.active { border-color: var(--accent); opacity: 1; }
+
+.detail-body { padding: 16px; }
+
+.detail-price {
+  font-size: 26px; font-weight: 800; color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.detail-name { font-size: 18px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+
+.detail-stats {
+  display: flex; gap: 12px; margin-bottom: 16px;
+  font-size: 12px; color: var(--text2);
+}
+
+.detail-stat { display: flex; align-items: center; gap: 4px; }
+
+.detail-divider {
+  height: 1px; background: var(--border); margin: 16px 0;
+}
+
+.detail-section-label {
+  font-size: 11px; font-weight: 700; color: var(--text3);
+  letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px;
+}
+
+.detail-desc { font-size: 14px; color: var(--text2); line-height: 1.7; }
+
+.seller-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+
+.seller-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.seller-info { flex: 1; }
+.seller-name { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+.seller-meta { font-size: 11px; color: var(--text2); }
+
+.detail-actions {
+  padding: 16px; display: flex; gap: 10px;
+  position: sticky; bottom: 0;
+  background: var(--glass); backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+}
+
+.btn-wa {
+  flex: 1; padding: 14px;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  border: none; border-radius: var(--radius-sm);
+  color: #fff; font-family: var(--font); font-size: 14px; font-weight: 700;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: opacity 0.2s; letter-spacing: 0.3px;
+}
+
+.btn-wa:hover { opacity: 0.9; }
+
+.btn-share {
+  padding: 14px 16px; border-radius: var(--radius-sm);
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--font); font-size: 13px; font-weight: 600;
+  cursor: pointer; display: flex; align-items: center; gap: 6px;
+  transition: all 0.2s;
+}
+
+.btn-share:hover { background: var(--card-hover); }
+
+/* ===== TOAST ===== */
+#toast-container {
+  position: fixed; top: calc(var(--nav-h) + 10px); left: 50%; transform: translateX(-50%);
+  z-index: 300; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  pointer-events: none; width: calc(100% - 32px); max-width: 360px;
+}
+
+.toast {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px 16px;
+  font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: var(--shadow); width: 100%;
+  animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s forwards;
+}
+
+.toast.success { border-color: rgba(52,211,153,0.4); }
+.toast.success .toast-icon { color: var(--accent3); }
+.toast.error { border-color: rgba(248,113,113,0.4); }
+.toast.error .toast-icon { color: var(--danger); }
+.toast.info { border-color: rgba(79,156,249,0.4); }
+.toast.info .toast-icon { color: var(--accent); }
+
+.toast-icon { font-size: 16px; flex-shrink: 0; }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes toastOut {
+  to { opacity: 0; transform: translateY(-10px); }
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  text-align: center; padding: 40px 20px; color: var(--text2);
+}
+.empty-state .e-icon { font-size: 40px; margin-bottom: 12px; }
+.empty-state .e-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.empty-state .e-sub { font-size: 13px; line-height: 1.5; }
+
+/* ===== LOADING ===== */
+.spinner {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+  margin: 40px auto;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== SKELETON ===== */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg3) 25%, rgba(255,255,255,0.05) 50%, var(--bg3) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ===== FULLSCREEN PREVIEW ===== */
+#fullscreen-preview {
+  display: none; position: fixed; inset: 0; z-index: 400;
+  background: #000;
+}
+
+#fullscreen-preview.show { display: flex; align-items: center; justify-content: center; }
+
+#fullscreen-preview img {
+  max-width: 100%; max-height: 100%;
+  object-fit: contain;
+}
+
+#fullscreen-preview .close-fs {
+  position: absolute; top: 16px; right: 16px;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ===== UTILS ===== */
+.hidden { display: none !important; }
+.mt-12 { margin-top: 12px; }
+.mb-20 { margin-bottom: 20px; }
+
+/* Smooth fade in */
+.fade-in { animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<div id="auth-screen">
+  <div class="auth-logo">MarketPro</div>
+  <div class="auth-tagline">Platform jual beli digital terpercaya 🚀</div>
+  <div class="auth-card">
+    <div class="auth-title">Selamat Datang 👋</div>
+    <div class="auth-sub">Masuk untuk mulai berjualan dan berbelanja. Ribuan produk menanti!</div>
+    <button class="btn-google" onclick="signInWithGoogle()">
+      <svg class="google-icon" viewBox="0 0 48 48">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      </svg>
+      Masuk dengan Google
+    </button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast-container"></div>
+
+<!-- MAIN APP (hidden until auth) -->
+<div id="main-app" class="hidden">
+
+  <!-- NAVBAR -->
+  <div id="navbar">
+    <div class="nav-logo">MarketPro</div>
+    <div class="nav-right">
+      <div class="nav-online">
+        <div class="online-dot"></div>
+        <span id="online-count">0</span> online
+      </div>
+      <img id="nav-avatar" class="nav-avatar" src="" alt="" onclick="showView('profile')">
+    </div>
+  </div>
+
+  <!-- HOME VIEW -->
+  <div id="view-home" class="view active">
+    <div class="home-hero">
+      <div class="search-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Cari produk..." id="search-input" oninput="filterProducts()">
+      </div>
+      <div class="filter-tabs" id="filter-tabs">
+        <div class="filter-tab active" onclick="setFilter('all',this)">🔥 Semua</div>
+        <div class="filter-tab" onclick="setFilter('popular',this)">📈 Terpopuler</div>
+        <div class="filter-tab" onclick="setFilter('newest',this)">✨ Terbaru</div>
+      </div>
+    </div>
+
+    <!-- Online Users -->
+    <div class="section-header">
+      <div class="section-title"><span class="icon">🟢</span> Sedang Online</div>
+    </div>
+    <div class="online-strip" id="online-strip">
+      <!-- populated dynamically -->
+    </div>
+
+    <!-- Top Sellers -->
+    <div class="section-header">
+      <div class="section-title"><span class="icon">🏆</span> Top Seller</div>
+    </div>
+    <div class="ranking-list" id="ranking-list">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Products -->
+    <div class="section-header">
+      <div class="section-title"><span class="icon">🛍️</span> Produk</div>
+      <div class="section-see-all" id="product-count"></div>
+    </div>
+    <div class="product-grid" id="product-grid">
+      <!-- skeleton -->
+      <div style="aspect-ratio:1;border-radius:16px;" class="skeleton"></div>
+      <div style="aspect-ratio:1;border-radius:16px;" class="skeleton"></div>
+      <div style="aspect-ratio:1;border-radius:16px;" class="skeleton"></div>
+      <div style="aspect-ratio:1;border-radius:16px;" class="skeleton"></div>
+    </div>
+  </div>
+
+  <!-- UPLOAD VIEW -->
+  <div id="view-upload" class="view">
+    <div class="upload-title">Upload Produk</div>
+    <div class="upload-sub">Foto menarik = lebih banyak pembeli 📸</div>
+
+    <div class="upload-limit-bar">
+      <span class="limit-label">Slot postingan kamu</span>
+      <span class="limit-count" id="limit-display">0/5</span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">NAMA PRODUK *</label>
+      <input type="text" class="form-input" id="inp-name" placeholder="Contoh: Akun Netflix Premium 1 Bulan">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">HARGA (Rp) *</label>
+      <input type="number" class="form-input" id="inp-price" placeholder="50000" min="0">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">DESKRIPSI *</label>
+      <textarea class="form-input" id="inp-desc" placeholder="Jelaskan produkmu secara detail..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">NOMOR WHATSAPP *</label>
+      <input type="tel" class="form-input" id="inp-wa" placeholder="08123456789">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">FOTO PRODUK (maks. 10) *</label>
+      <div class="photo-upload-area" id="upload-area">
+        <input type="file" id="photo-input" accept="image/*" multiple onchange="handlePhotos(event)">
+        <div class="upload-icon">📷</div>
+        <div class="upload-hint">Tap untuk <strong>pilih foto</strong></div>
+        <div class="upload-hint2">Maks. 10 foto • JPG, PNG, WebP</div>
+      </div>
+      <div class="photo-preview-grid" id="photo-preview"></div>
+    </div>
+
+    <div class="upload-progress" id="upload-progress">
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-text" id="progress-text">Mengupload... 0%</div>
+    </div>
+
+    <button class="btn-submit" id="btn-submit" onclick="submitProduct()">
+      🚀 Upload Produk
+    </button>
+  </div>
+
+  <!-- PROFILE VIEW -->
+  <div id="view-profile" class="view">
+    <div class="profile-header">
+      <img id="profile-avatar" class="profile-avatar" src="" alt="">
+      <div class="profile-name" id="profile-name"></div>
+      <div class="profile-email" id="profile-email"></div>
+      <div class="profile-badges" id="profile-badges"></div>
+      <div class="profile-stats-grid">
+        <div class="profile-stat">
+          <div class="profile-stat-value" id="ps-posts">0</div>
+          <div class="profile-stat-label">Produk</div>
+        </div>
+        <div class="profile-stat">
+          <div class="profile-stat-value" id="ps-views">0</div>
+          <div class="profile-stat-label">Total Views</div>
+        </div>
+        <div class="profile-stat">
+          <div class="profile-stat-value" id="ps-joined">—</div>
+          <div class="profile-stat-label">Bergabung</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-products-title">
+      <span>🛍️</span> Produkku
+    </div>
+    <div class="product-grid" id="profile-product-grid"></div>
+
+    <button class="btn-logout" onclick="logout()">🚪 Keluar</button>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div id="bottom-nav">
+    <div class="bnav-item active" id="bnav-home" onclick="showView('home')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      Beranda
+    </div>
+    <div class="bnav-item" id="bnav-upload" onclick="showView('upload')">
+      <div class="bnav-upload">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </div>
+      Upload
+    </div>
+    <div class="bnav-item" id="bnav-profile" onclick="showView('profile')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+      </svg>
+      Profil
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div id="detail-modal">
+  <div class="modal-content">
+    <div class="modal-back" onclick="closeDetail()">
+      <div class="modal-back-btn">←</div>
+      <div class="modal-back-title">Detail Produk</div>
+    </div>
+
+    <div class="detail-slider" id="detail-slider">
+      <div class="detail-slider-inner" id="detail-slider-inner"></div>
+      <div class="detail-slider-counter" id="detail-counter">1/1</div>
+      <div class="detail-slider-nav">
+        <div class="detail-nav-btn" onclick="detailSlide(-1)">‹</div>
+        <div class="detail-nav-btn" onclick="detailSlide(1)">›</div>
+      </div>
+    </div>
+
+    <div class="detail-thumb-strip" id="detail-thumb-strip"></div>
+
+    <div class="detail-body">
+      <div class="detail-price" id="d-price"></div>
+      <div class="detail-name" id="d-name"></div>
+      <div class="detail-stats">
+        <div class="detail-stat">👁️ <span id="d-views">0</span> views</div>
+        <div class="detail-stat">🕐 <span id="d-time"></span></div>
+      </div>
+
+      <div class="detail-divider"></div>
+
+      <div class="detail-section-label">Deskripsi</div>
+      <div class="detail-desc" id="d-desc"></div>
+
+      <div class="detail-divider"></div>
+
+      <div class="detail-section-label">Penjual</div>
+      <div class="seller-card">
+        <img id="d-seller-avatar" class="seller-avatar" src="" alt="">
+        <div class="seller-info">
+          <div class="seller-name" id="d-seller-name"></div>
+          <div class="seller-meta" id="d-seller-meta"></div>
+        </div>
+        <div id="d-seller-badge"></div>
+      </div>
+    </div>
+
+    <div class="detail-actions">
+      <button class="btn-wa" id="d-wa-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Hubungi Penjual
+      </button>
+      <button class="btn-share" onclick="shareProduct()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+        Share
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- FULLSCREEN PREVIEW -->
+<div id="fullscreen-preview">
+  <img id="fs-img" src="" alt="">
+  <div class="close-fs" onclick="closeFullscreen()">✕</div>
+</div>
+
+<!-- ===== FIREBASE SDK ===== -->
+<script type="module">
+// ============================================================
+// FIREBASE CONFIG — Ganti dengan config project kamu
+// ============================================================
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import {
+  getDatabase, ref, set, get, update, push, onValue, onDisconnect, serverTimestamp, query, orderByChild, limitToLast
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import {
+  getStorage, ref as sRef, uploadBytesResumable, getDownloadURL, deleteObject
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA1hwmIHT8pTatgEaiESKUwDcDwKw7m4kU",
+  authDomain: "famly-location-3dfc9.firebaseapp.com",
+  databaseURL: "https://famly-location-3dfc9-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "famly-location-3dfc9",
+  storageBucket: "famly-location-3dfc9.firebasestorage.app",
+  messagingSenderId: "1025683788248",
+  appId: "1:1025683788248:web:6ac27f91dda10614e2a2ad",
+  measurementId: "G-G5Q7NS0M3D"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+const storage = getStorage(app);
+const provider = new GoogleAuthProvider();
+
+// ============================================================
+// STATE
+// ============================================================
+let currentUser = null;
+let allProducts = {};
+let allUsers = {};
+let selectedPhotos = [];
+let currentFilter = 'all';
+let searchQuery = '';
+let detailProduct = null;
+let detailSlideIdx = 0;
+
+// ============================================================
+// AUTH
+// ============================================================
+window.signInWithGoogle = async () => {
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (e) {
+    showToast('Login gagal: ' + e.message, 'error');
+  }
+};
+
+window.logout = async () => {
+  if (!confirm('Yakin mau keluar?')) return;
+  await updateOnlineStatus(false);
+  await signOut(auth);
+};
+
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    currentUser = user;
+    // Save user data
+    await set(ref(db, `users/${user.uid}`), {
+      name: user.displayName,
+      email: user.email,
+      photo: user.photoURL,
+      lastActive: Date.now()
+    }, { merge: true });
+
+    // Check existing data (don't overwrite totalPosts if exists)
+    const snap = await get(ref(db, `users/${user.uid}/totalPosts`));
+    if (!snap.exists()) {
+      await update(ref(db, `users/${user.uid}`), { totalPosts: 0, totalTransactions: 0 });
+    }
+
+    updateOnlineStatus(true);
+    setupOnDisconnect();
+    showApp();
+    loadAll();
+    checkProductLink();
+  } else {
+    currentUser = null;
+    hideApp();
+  }
+});
+
+async function updateOnlineStatus(online) {
+  if (!currentUser) return;
+  await update(ref(db, `status/${currentUser.uid}`), {
+    online,
+    lastActive: Date.now(),
+    name: currentUser.displayName,
+    photo: currentUser.photoURL
+  });
+}
+
+function setupOnDisconnect() {
+  const statusRef = ref(db, `status/${currentUser.uid}`);
+  onDisconnect(statusRef).update({ online: false, lastActive: Date.now() });
+}
+
+function showApp() {
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('main-app').classList.remove('hidden');
+  document.getElementById('nav-avatar').src = currentUser.photoURL || '';
+  document.getElementById('profile-avatar').src = currentUser.photoURL || '';
+  document.getElementById('profile-name').textContent = currentUser.displayName;
+  document.getElementById('profile-email').textContent = currentUser.email;
+}
+
+function hideApp() {
+  document.getElementById('auth-screen').style.display = 'flex';
+  document.getElementById('main-app').classList.add('hidden');
+}
+
+// ============================================================
+// LOAD ALL DATA
+// ============================================================
+function loadAll() {
+  // Products realtime
+  onValue(ref(db, 'products'), snap => {
+    allProducts = snap.val() || {};
+    renderProducts();
+    renderProfileProducts();
+    updateLimitDisplay();
+    updateProfileStats();
+  });
+
+  // Users realtime
+  onValue(ref(db, 'users'), snap => {
+    allUsers = snap.val() || {};
+    renderRanking();
+    updateProfileStats();
+  });
+
+  // Online status realtime
+  onValue(ref(db, 'status'), snap => {
+    const statuses = snap.val() || {};
+    const online = Object.entries(statuses).filter(([, v]) => v.online);
+    document.getElementById('online-count').textContent = online.length;
+    renderOnlineUsers(online.map(([uid, v]) => ({ uid, ...v })));
+  });
+}
+
+// ============================================================
+// ONLINE USERS STRIP
+// ============================================================
+function renderOnlineUsers(users) {
+  const strip = document.getElementById('online-strip');
+  if (!users.length) {
+    strip.innerHTML = `<div style="color:var(--text3);font-size:12px;padding:8px 0">Belum ada yang online</div>`;
+    return;
+  }
+  strip.innerHTML = users.map(u => `
+    <div class="online-user-chip">
+      <img src="${u.photo || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(u.name || 'U') + '&background=1a2540&color=4f9cf9'}" 
+           onerror="this.src='https://ui-avatars.com/api/?name=U&background=1a2540&color=4f9cf9'"
+           alt="${u.name || ''}">
+      <span>${(u.name || 'User').split(' ')[0]}</span>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// RANKING
+// ============================================================
+function renderRanking() {
+  const list = document.getElementById('ranking-list');
+  
+  // Calculate posts per user
+  const postCounts = {};
+  Object.values(allProducts).forEach(p => {
+    postCounts[p.ownerUid] = (postCounts[p.ownerUid] || 0) + 1;
+  });
+
+  const ranked = Object.entries(allUsers)
+    .map(([uid, u]) => ({ uid, ...u, posts: postCounts[uid] || 0 }))
+    .filter(u => u.posts > 0)
+    .sort((a, b) => b.posts - a.posts)
+    .slice(0, 5);
+
+  if (!ranked.length) {
+    list.innerHTML = `<div class="empty-state"><div class="e-icon">🏅</div><div class="e-sub">Belum ada seller. Jadilah yang pertama!</div></div>`;
+    return;
+  }
+
+  const medals = ['gold', 'silver', 'bronze', '', ''];
+  const nums = ['#1', '#2', '#3', '#4', '#5'];
+
+  list.innerHTML = ranked.map((u, i) => {
+    const isTop = u.posts >= 3;
+    const isNew = u.posts === 1;
+    const badge = isTop
+      ? '<span class="badge badge-top">🏆 Top Seller</span>'
+      : isNew ? '<span class="badge badge-new">✨ New</span>' : '';
+    return `
+      <div class="rank-item">
+        <div class="rank-num ${medals[i]}">${nums[i]}</div>
+        <img class="rank-avatar" 
+          src="${u.photo || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(u.name || 'U') + '&background=1a2540&color=4f9cf9'}"
+          onerror="this.src='https://ui-avatars.com/api/?name=U&background=1a2540&color=4f9cf9'"
+          alt="${u.name || ''}">
+        <div class="rank-info">
+          <div class="rank-name">${u.name || 'Anonymous'}</div>
+          <div class="rank-stat">${u.posts} produk</div>
+        </div>
+        <div class="rank-badge">${badge}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ============================================================
+// RENDER PRODUCTS
+// ============================================================
+function renderProducts() {
+  const grid = document.getElementById('product-grid');
+  let products = Object.entries(allProducts).map(([id, p]) => ({ id, ...p }));
+
+  // Filter
+  if (currentFilter === 'popular') {
+    products.sort((a, b) => (b.views || 0) - (a.views || 0));
+  } else if (currentFilter === 'newest') {
+    products.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  } else {
+    products.sort((a, b) => (b.views || 0) - (a.views || 0));
+  }
+
+  // Search
+  if (searchQuery) {
+    products = products.filter(p =>
+      p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (p.description || '').toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  }
+
+  document.getElementById('product-count').textContent = products.length + ' produk';
+
+  if (!products.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:span 2">
+      <div class="e-icon">🔍</div>
+      <div class="e-title">Tidak ditemukan</div>
+      <div class="e-sub">Coba kata kunci lain atau upload produk pertamamu!</div>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = products.map(p => buildProductCard(p)).join('');
+}
+
+function buildProductCard(p) {
+  const imgs = p.images || [];
+  const firstImg = imgs[0] || 'https://placehold.co/400x400/111927/4f9cf9?text=No+Image';
+  const owner = allUsers[p.ownerUid] || {};
+  const ownerName = owner.name || 'Seller';
+  const ownerPhoto = owner.photo || `https://ui-avatars.com/api/?name=${encodeURIComponent(ownerName)}&background=1a2540&color=4f9cf9`;
+  const isPopular = (p.views || 0) >= 10;
+  const isNew = Date.now() - (p.createdAt || 0) < 86400000 * 2;
+  const isMine = currentUser && p.ownerUid === currentUser.uid;
+  const isTopSeller = Object.values(allProducts).filter(x => x.ownerUid === p.ownerUid).length >= 3;
+
+  const slides = imgs.map((url, i) =>
+    `<img class="card-slide" src="${url}" alt="" loading="lazy" onclick="openFullscreen('${url}')">`
+  ).join('');
+
+  const dots = imgs.length > 1 ? imgs.map((_, i) =>
+    `<div class="slider-dot ${i === 0 ? 'active' : ''}"></div>`
+  ).join('') : '';
+
+  const badges = [
+    isPopular ? '<span class="badge badge-hot">🔥 Hot</span>' : '',
+    isNew ? '<span class="badge badge-new">✨ New</span>' : '',
+    isTopSeller ? '<span class="badge badge-top">🏆 Top</span>' : '',
+  ].filter(Boolean).slice(0, 1).join('');
+
+  return `
+    <div class="product-card fade-in" id="card-${p.id}">
+      <div class="card-slider" onclick="openDetail('${p.id}')">
+        <div class="card-slider-inner" id="slider-${p.id}" style="transform:translateX(0%)">${slides}</div>
+        <div class="card-badges">${badges}</div>
+        ${imgs.length > 1 ? `
+        <div class="card-slider-dots" id="dots-${p.id}">${dots}</div>
+        <div class="card-slider-arrows">
+          <div class="slider-arrow" onclick="event.stopPropagation();slideCard('${p.id}',-1)">‹</div>
+          <div class="slider-arrow" onclick="event.stopPropagation();slideCard('${p.id}',1)">›</div>
+        </div>` : ''}
+      </div>
+      <div class="card-body" onclick="openDetail('${p.id}')">
+        <div class="card-name">${escHtml(p.name)}</div>
+        <div class="card-price">${formatRp(p.price)}</div>
+        <div class="card-meta">
+          <div class="card-views">👁️ ${p.views || 0}</div>
+          <div class="card-seller">
+            <img src="${ownerPhoto}" onerror="this.src='https://ui-avatars.com/api/?name=U&background=1a2540&color=4f9cf9'" alt="">
+            <span>${ownerName.split(' ')[0]}</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-buy" onclick="event.stopPropagation();buyNow('${p.contact}','${escHtml(p.name)}')">
+          Beli Sekarang
+        </button>
+        <button class="btn-detail" onclick="event.stopPropagation();openDetail('${p.id}')">Detail</button>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// PROFILE PRODUCTS
+// ============================================================
+function renderProfileProducts() {
+  if (!currentUser) return;
+  const grid = document.getElementById('profile-product-grid');
+  const myProducts = Object.entries(allProducts)
+    .filter(([, p]) => p.ownerUid === currentUser.uid)
+    .map(([id, p]) => ({ id, ...p }))
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+  if (!myProducts.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:span 2">
+      <div class="e-icon">📦</div>
+      <div class="e-title">Belum ada produk</div>
+      <div class="e-sub">Upload produk pertamamu sekarang!</div>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = myProducts.map(p => buildProductCard(p)).join('');
+}
+
+function updateProfileStats() {
+  if (!currentUser) return;
+  const myProds = Object.values(allProducts).filter(p => p.ownerUid === currentUser.uid);
+  const totalViews = myProds.reduce((s, p) => s + (p.views || 0), 0);
+  document.getElementById('ps-posts').textContent = myProds.length;
+  document.getElementById('ps-views').textContent = totalViews;
+  document.getElementById('ps-joined').textContent = new Date(currentUser.metadata?.creationTime).getFullYear() || '—';
+
+  // Badges
+  const badges = [];
+  if (myProds.length >= 3) badges.push('<span class="badge badge-top">🏆 Top Seller</span>');
+  if (myProds.length === 1) badges.push('<span class="badge badge-new">✨ New Seller</span>');
+  document.getElementById('profile-badges').innerHTML = badges.join('');
+}
+
+// ============================================================
+// UPLOAD PRODUCT
+// ============================================================
+window.handlePhotos = (e) => {
+  const files = Array.from(e.target.files);
+  const remaining = 10 - selectedPhotos.length;
+  const toAdd = files.slice(0, remaining);
+
+  // Validate
+  const invalid = toAdd.filter(f => !f.type.startsWith('image/'));
+  if (invalid.length) { showToast('Hanya file gambar yang diizinkan!', 'error'); return; }
+
+  toAdd.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      selectedPhotos.push({ file, preview: ev.target.result });
+      renderPhotoPreview();
+    };
+    reader.readAsDataURL(file);
+  });
+};
+
+function renderPhotoPreview() {
+  const grid = document.getElementById('photo-preview');
+  grid.innerHTML = selectedPhotos.map((p, i) => `
+    <div class="photo-thumb">
+      <img src="${p.preview}" alt="">
+      <button class="photo-thumb-remove" onclick="removePhoto(${i})">✕</button>
+    </div>
+  `).join('');
+}
+
+window.removePhoto = (i) => {
+  selectedPhotos.splice(i, 1);
+  renderPhotoPreview();
+};
+
+function updateLimitDisplay() {
+  if (!currentUser) return;
+  const myCount = Object.values(allProducts).filter(p => p.ownerUid === currentUser.uid).length;
+  const el = document.getElementById('limit-display');
+  el.textContent = `${myCount}/5`;
+  el.className = 'limit-count' + (myCount >= 5 ? ' full' : '');
+}
+
+window.submitProduct = async () => {
+  const name = document.getElementById('inp-name').value.trim();
+  const price = document.getElementById('inp-price').value.trim();
+  const desc = document.getElementById('inp-desc').value.trim();
+  const wa = document.getElementById('inp-wa').value.trim();
+
+  // Validation
+  if (!name || !price || !desc || !wa) { showToast('Semua field wajib diisi!', 'error'); return; }
+  if (isNaN(price) || Number(price) < 0) { showToast('Harga harus berupa angka!', 'error'); return; }
+  if (!selectedPhotos.length) { showToast('Upload minimal 1 foto!', 'error'); return; }
+
+  // Limit check
+  const myCount = Object.values(allProducts).filter(p => p.ownerUid === currentUser.uid).length;
+  if (myCount >= 5) { showToast('Kamu sudah punya 5 produk. Hapus dulu yang lama!', 'error'); return; }
+
+  const btn = document.getElementById('btn-submit');
+  btn.disabled = true;
+  btn.textContent = '⏳ Mengupload...';
+
+  const progressDiv = document.getElementById('upload-progress');
+  progressDiv.style.display = 'block';
+
+  try {
+    const imageUrls = [];
+    for (let i = 0; i < selectedPhotos.length; i++) {
+      const { file } = selectedPhotos[i];
+      const imgRef = sRef(storage, `products/${currentUser.uid}/${Date.now()}_${i}_${file.name}`);
+      const task = uploadBytesResumable(imgRef, file);
+
+      await new Promise((resolve, reject) => {
+        task.on('state_changed',
+          snap => {
+            const total = ((i / selectedPhotos.length) + (snap.bytesTransferred / snap.totalBytes / selectedPhotos.length)) * 100;
+            document.getElementById('progress-fill').style.width = total + '%';
+            document.getElementById('progress-text').textContent = `Mengupload foto ${i+1}/${selectedPhotos.length}... ${Math.round(total)}%`;
+          },
+          reject,
+          async () => {
+            imageUrls.push(await getDownloadURL(task.snapshot.ref));
+            resolve();
+          }
+        );
+      });
+    }
+
+    // Save to DB
+    const productRef = push(ref(db, 'products'));
+    await set(productRef, {
+      ownerUid: currentUser.uid,
+      name, price: Number(price), description: desc,
+      contact: wa, images: imageUrls,
+      createdAt: Date.now(), views: 0
+    });
+
+    // Update user totalPosts
+    const snap = await get(ref(db, `users/${currentUser.uid}/totalPosts`));
+    await update(ref(db, `users/${currentUser.uid}`), { totalPosts: (snap.val() || 0) + 1 });
+
+    showToast('🎉 Produk berhasil diupload!', 'success');
+
+    // Reset form
+    document.getElementById('inp-name').value = '';
+    document.getElementById('inp-price').value = '';
+    document.getElementById('inp-desc').value = '';
+    document.getElementById('inp-wa').value = '';
+    selectedPhotos = [];
+    renderPhotoPreview();
+    progressDiv.style.display = 'none';
+    document.getElementById('progress-fill').style.width = '0%';
+
+    showView('home');
+  } catch (e) {
+    showToast('Upload gagal: ' + e.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🚀 Upload Produk';
+  }
+};
+
+// ============================================================
+// CARD SLIDER
+// ============================================================
+const cardSlideState = {};
+
+window.slideCard = (id, dir) => {
+  const p = allProducts[id];
+  if (!p || !p.images) return;
+  const len = p.images.length;
+  if (!cardSlideState[id]) cardSlideState[id] = 0;
+  cardSlideState[id] = (cardSlideState[id] + dir + len) % len;
+  const inner = document.getElementById('slider-' + id);
+  if (inner) inner.style.transform = `translateX(-${cardSlideState[id] * 100}%)`;
+  const dotsEl = document.getElementById('dots-' + id);
+  if (dotsEl) {
+    dotsEl.querySelectorAll('.slider-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === cardSlideState[id]);
+    });
+  }
+};
+
+// ============================================================
+// DETAIL MODAL
+// ============================================================
+window.openDetail = async (id) => {
+  const p = allProducts[id];
+  if (!p) return;
+  detailProduct = { id, ...p };
+  detailSlideIdx = 0;
+
+  // Increment views
+  const viewsRef = ref(db, `products/${id}/views`);
+  const snap = await get(viewsRef);
+  await set(viewsRef, (snap.val() || 0) + 1);
+
+  const imgs = p.images || [];
+
+  // Slider
+  document.getElementById('detail-slider-inner').innerHTML = imgs.map(url =>
+    `<img class="detail-slide" src="${url}" alt="" onclick="openFullscreen('${url}')">`
+  ).join('');
+
+  // Thumbs
+  document.getElementById('detail-thumb-strip').innerHTML = imgs.map((url, i) =>
+    `<img class="detail-thumb ${i === 0 ? 'active' : ''}" src="${url}" alt="" onclick="goDetailSlide(${i})">`
+  ).join('');
+
+  updateDetailSlider();
+
+  // Info
+  document.getElementById('d-price').textContent = formatRp(p.price);
+  document.getElementById('d-name').textContent = p.name;
+  document.getElementById('d-views').textContent = (p.views || 0) + 1;
+  document.getElementById('d-time').textContent = timeAgo(p.createdAt);
+  document.getElementById('d-desc').textContent = p.description;
+
+  const owner = allUsers[p.ownerUid] || {};
+  const ownerPosts = Object.values(allProducts).filter(x => x.ownerUid === p.ownerUid).length;
+  document.getElementById('d-seller-avatar').src = owner.photo ||
+    `https://ui-avatars.com/api/?name=${encodeURIComponent(owner.name || 'U')}&background=1a2540&color=4f9cf9`;
+  document.getElementById('d-seller-name').textContent = owner.name || 'Anonymous';
+  document.getElementById('d-seller-meta').textContent = `${ownerPosts} produk`;
+  document.getElementById('d-seller-badge').innerHTML = ownerPosts >= 3
+    ? '<span class="badge badge-top">🏆 Top</span>'
+    : '<span class="badge badge-new">✨ New</span>';
+
+  document.getElementById('d-wa-btn').onclick = () => buyNow(p.contact, p.name);
+
+  // URL
+  history.pushState({}, '', '?product=' + id);
+
+  document.getElementById('detail-modal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+};
+
+window.closeDetail = () => {
+  document.getElementById('detail-modal').classList.remove('show');
+  document.body.style.overflow = '';
+  history.pushState({}, '', window.location.pathname);
+};
+
+window.detailSlide = (dir) => {
+  const imgs = detailProduct?.images || [];
+  detailSlideIdx = (detailSlideIdx + dir + imgs.length) % imgs.length;
+  updateDetailSlider();
+};
+
+window.goDetailSlide = (i) => {
+  detailSlideIdx = i;
+  updateDetailSlider();
+};
+
+function updateDetailSlider() {
+  const imgs = detailProduct?.images || [];
+  const inner = document.getElementById('detail-slider-inner');
+  if (inner) inner.style.transform = `translateX(-${detailSlideIdx * 100}%)`;
+  document.getElementById('detail-counter').textContent = `${detailSlideIdx + 1}/${imgs.length}`;
+  document.querySelectorAll('.detail-thumb').forEach((t, i) => {
+    t.classList.toggle('active', i === detailSlideIdx);
+  });
+}
+
+function checkProductLink() {
+  const id = new URLSearchParams(location.search).get('product');
+  if (id) setTimeout(() => openDetail(id), 800);
+}
+
+// ============================================================
+// SHARE
+// ============================================================
+window.shareProduct = () => {
+  const url = location.origin + location.pathname + '?product=' + detailProduct.id;
+  if (navigator.share) {
+    navigator.share({ title: detailProduct.name, url });
+  } else {
+    navigator.clipboard.writeText(url).then(() => showToast('Link disalin! 🔗', 'success'));
+  }
+};
+
+// ============================================================
+// BUY NOW
+// ============================================================
+window.buyNow = (wa, name) => {
+  const num = wa.replace(/\D/g, '').replace(/^0/, '62');
+  const msg = encodeURIComponent(`Halo, saya tertarik dengan produk "${name}" di MarketPro. Apakah masih tersedia?`);
+  window.open(`https://wa.me/${num}?text=${msg}`, '_blank');
+};
+
+// ============================================================
+// FULLSCREEN
+// ============================================================
+window.openFullscreen = (url) => {
+  document.getElementById('fs-img').src = url;
+  document.getElementById('fullscreen-preview').classList.add('show');
+};
+
+window.closeFullscreen = () => {
+  document.getElementById('fullscreen-preview').classList.remove('show');
+};
+
+// ============================================================
+// FILTER & SEARCH
+// ============================================================
+window.setFilter = (f, el) => {
+  currentFilter = f;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderProducts();
+};
+
+window.filterProducts = () => {
+  searchQuery = document.getElementById('search-input').value;
+  renderProducts();
+};
+
+// ============================================================
+// VIEW NAVIGATION
+// ============================================================
+window.showView = (name) => {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  document.querySelectorAll('.bnav-item').forEach(b => b.classList.remove('active'));
+  const map = { home: 'bnav-home', upload: 'bnav-upload', profile: 'bnav-profile' };
+  if (map[name]) document.getElementById(map[name]).classList.add('active');
+  if (name === 'upload') updateLimitDisplay();
+  if (name === 'profile') { renderProfileProducts(); updateProfileStats(); }
+  window.scrollTo(0, 0);
+};
+
+// ============================================================
+// TOAST
+// ============================================================
+window.showToast = (msg, type = 'info') => {
+  const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `<span class="toast-icon">${icons[type]}</span>${msg}`;
+  document.getElementById('toast-container').appendChild(el);
+  setTimeout(() => el.remove(), 3100);
+};
+
+// ============================================================
+// HELPERS
+// ============================================================
+function formatRp(n) {
+  return 'Rp ' + Number(n).toLocaleString('id-ID');
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function timeAgo(ts) {
+  if (!ts) return '';
+  const diff = (Date.now() - ts) / 1000;
+  if (diff < 60) return 'Baru saja';
+  if (diff < 3600) return Math.floor(diff/60) + ' menit lalu';
+  if (diff < 86400) return Math.floor(diff/3600) + ' jam lalu';
+  return Math.floor(diff/86400) + ' hari lalu';
+}
+
+// Touch swipe for detail slider
+let touchStartX = 0;
+document.getElementById('detail-slider').addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].clientX;
+}, { passive: true });
+
+document.getElementById('detail-slider').addEventListener('touchend', e => {
+  const dx = touchStartX - e.changedTouches[0].clientX;
+  if (Math.abs(dx) > 40) detailSlide(dx > 0 ? 1 : -1);
+}, { passive: true });
+
+</script>
+</body>
+</html>
